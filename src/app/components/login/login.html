@@ -1,0 +1,60 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <app-logo size="xlarge"></app-logo>
+      <p class="login-subtitle">Sign in to your account</p>
+    </div>
+    
+    <form class="login-form" (ngSubmit)="login()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input 
+          id="username"
+          [(ngModel)]="username" 
+          placeholder="Enter your username" 
+          type="text" 
+          name="username"
+          required
+          [disabled]="loading"
+          autocomplete="username">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-input-wrapper">
+          <input 
+            id="password"
+            [(ngModel)]="password" 
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password" 
+            name="password"
+            required
+            [disabled]="loading"
+            autocomplete="current-password">
+          <button 
+            type="button" 
+            class="password-toggle" 
+            (click)="togglePassword()"
+            [disabled]="loading"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+            <svg *ngIf="!showPassword" class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg *ngIf="showPassword" class="eye-icon eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.94 17.94C16.2306 19.243 14.1491 19.9649 12 20C5 20 1 12 1 12C2.24389 9.68192 3.96914 7.65663 6.06 6.06L17.94 17.94Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1L23 23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.9 4.24C10.5883 4.0789 11.2931 3.99836 12 4C19 4 23 12 23 12C22.393 13.1356 21.6691 14.2047 20.84 15.19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14.12 14.12C13.474 14.766 12.65 15.2 11.76 15.2C9.95 15.2 8.56 13.81 8.56 12C8.56 11.11 8.994 10.286 9.64 9.64" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <button type="submit" class="login-button" [disabled]="loading">
+        <span *ngIf="!loading">Sign In</span>
+        <span *ngIf="loading">Signing in...</span>
+      </button>
+    </form>
+  </div>
+</div>

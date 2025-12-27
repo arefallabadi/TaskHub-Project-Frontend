@@ -1,0 +1,193 @@
+@import '../../styles/shared.css';
+
+.confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.confirmation-dialog {
+  background-color: white;
+  border-radius: 12px;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+  animation: slideUp 0.3s ease;
+  padding: 40px;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.confirmation-header {
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+  position: relative;
+  background: linear-gradient(180deg, #ffffff, #f9fafb);
+}
+
+.confirmation-header-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  z-index: 2;
+}
+
+.confirmation-title {
+  margin-top: 0px !important;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.confirmation-content {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: var(--white);
+}
+
+.confirmation-message {
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: 16px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.confirmation-warning {
+  margin: 0;
+  font-size: 14px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border-top: 2px solid var(--border-color);
+  background: var(--white);
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-cancel {
+  padding: 12px 24px;
+  min-height: 44px;
+  border: 2px solid grey;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--secondary-color);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.3px;
+}
+
+.btn-cancel:hover {
+  background-color: #0199b0;
+  color: white;
+  border-color: gray;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(70, 72, 92, 0.2);
+}
+
+.btn-cancel:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(70, 72, 92, 0.15);
+}
+
+.btn-delete {
+  padding: 12px 24px;
+  min-height: 44px;
+  border: 2px solid #ef4444;
+  border-radius: 8px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.3px;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-delete:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
+@media (max-width: 768px) {
+  .confirmation-overlay {
+    padding: var(--spacing-md);
+  }
+
+  .confirmation-dialog {
+    max-width: 100%;
+  }
+
+  .confirmation-title {
+    font-size: 20px;
+  }
+
+  .confirmation-message {
+    font-size: 14px;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .btn-cancel,
+  .btn-delete {
+    width: 100%;
+  }
+}
+

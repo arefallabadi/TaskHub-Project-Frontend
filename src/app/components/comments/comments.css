@@ -1,0 +1,57 @@
+@import '../../styles/shared.css';
+
+.comments-page {
+  padding: var(--spacing-lg);
+}
+
+.comments-page h1 {
+  margin: 0 0 var(--spacing-lg) 0;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.create-comment-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+.create-comment-card h3 {
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comments-table-container {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.comments-table {
+  width: 100%;
+}
+
+.comment-content {
+  max-width: 400px;
+  word-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .comments-page {
+    padding: var(--spacing-md);
+  }
+
+  .comments-page h1 {
+    font-size: 24px;
+  }
+
+  .comment-content {
+    max-width: 200px;
+  }
+}

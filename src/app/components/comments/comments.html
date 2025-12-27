@@ -1,0 +1,59 @@
+<div class="comments-page">
+  <h1>Comments</h1>
+
+  <div class="create-comment-card">
+    <h3>Add New Comment</h3>
+    <form (ngSubmit)="createComment()">
+      <div class="form-group">
+        <label>Task ID</label>
+        <input [(ngModel)]="newComment.taskId" type="number" placeholder="Enter task ID" name="taskId" required>
+      </div>
+      <div class="form-group">
+        <label>Comment</label>
+        <textarea [(ngModel)]="newComment.content" placeholder="Enter your comment" name="content" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Add Comment</button>
+    </form>
+  </div>
+
+  <div class="comments-content">
+    <div *ngIf="loading" class="loading">Loading comments...</div>
+    
+    <div *ngIf="!loading && comments.length === 0" class="empty-state">
+      <p>No comments found</p>
+    </div>
+
+    <div *ngIf="!loading && comments.length > 0" class="comments-table-container">
+      <table class="comments-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Content</th>
+            <th>Task ID</th>
+            <th>User</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let comment of comments">
+            <td>{{ comment.id }}</td>
+            <td class="comment-content">{{ comment.content }}</td>
+            <td>{{ comment.taskId }}</td>
+            <td>{{ comment.userName || 'Unknown' }}</td>
+            <td>{{ comment.createdAt ? (comment.createdAt | date:'short') : '-' }}</td>
+            <td>
+              <button class="btn-danger btn-sm" (click)="confirmDelete(comment.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!loading && comments.length > 0" class="pagination">
+      <button class="btn-secondary" (click)="previousPage()" [disabled]="page === 1">Previous</button>
+      <span class="page-info">Page {{ page }}</span>
+      <button class="btn-secondary" (click)="nextPage()">Next</button>
+    </div>
+  </div>
+</div>

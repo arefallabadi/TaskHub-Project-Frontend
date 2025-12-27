@@ -1,0 +1,17 @@
+<div class="confirmation-overlay" *ngIf="isVisible" (click)="onOverlayClick()">
+  <div class="confirmation-dialog" (click)="onDialogClick($event)">
+    <div class="confirmation-header">
+      <h2 class="confirmation-title">Confirm Deletion</h2>
+      <div class="confirmation-header-accent"></div>
+    </div>
+    <div class="confirmation-content">
+      <p class="confirmation-message">{{ message }}</p>
+      <p class="confirmation-warning">This action cannot be undone.</p>
+    </div>
+    <div class="confirmation-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="button" class="btn-delete" (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</div>
+

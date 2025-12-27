@@ -1,0 +1,349 @@
+<div class="tasks-page">
+  <div class="page-header2">
+    <h1>Tasks</h1>
+    <button class="btn-create" (click)="toggleCreateForm()">
+      + Create Task
+    </button>
+  </div>
+
+  <!-- Edit Task Form Overlay -->
+  <div class="create-overlay" *ngIf="showEditForm" (click)="closeEditForm()">
+    <div class="create-task-card" (click)="$event.stopPropagation()">
+    <div class="form-header">
+      <div class="form-header-content">
+        <h2 class="form-title">Edit Task</h2>
+        <p class="form-subtitle">Update task details and status</p>
+      </div>
+      <div class="form-header-accent"></div>
+    </div>
+    <form (ngSubmit)="updateTask()">
+      <div class="form-group">
+        <label>Title</label>
+        <input [(ngModel)]="editTask.title" placeholder="Enter task title" name="editTitle" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="editTask.description" placeholder="Enter task description" name="editDescription" rows="3" required></textarea>
+      </div>
+      <div class="form-group" *ngIf="authService.isAdmin()">
+        <label>Status</label>
+        <select [(ngModel)]="editTask.status" name="editStatus" required>
+          <option *ngFor="let status of getStatusOptions()" [ngValue]="status.value">{{ status.label }}</option>
+        </select>
+      </div>
+      <div class="form-group" *ngIf="authService.isAdmin()">
+        <label>Assigned User</label>
+        <select [(ngModel)]="editTask.assignedUserId" name="editAssignedUserId" required>
+          <option value="">Select a user</option>
+          <option *ngFor="let user of users" [value]="user.id">{{ user.name }} ({{ user.username }})</option>
+        </select>
+      </div>
+      <div class="form-group" *ngIf="!authService.isAdmin()">
+        <label>Assigned User</label>
+        <input type="text" [value]="'Current User (You)'" disabled>
+        <input type="hidden" [(ngModel)]="editTask.assignedUserId" name="editAssignedUserId">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="closeEditForm()">Cancel</button>
+        <button type="submit" class="btn-create-submit">Update Task</button>
+      </div>
+    </form>
+    </div>
+  </div>
+
+  <!-- Create Task Form Overlay -->
+  <div class="create-overlay" *ngIf="showCreateForm" (click)="toggleCreateForm()">
+    <div class="create-task-card" (click)="$event.stopPropagation()">
+    <div class="form-header">
+      <div class="form-header-content">
+        <h2 class="form-title">Create Task</h2>
+        <p class="form-subtitle">Add a new task to your project and assign it to a team member</p>
+      </div>
+      <div class="form-header-accent"></div>
+    </div>
+    <form (ngSubmit)="createTask()">
+      <div class="form-group">
+        <label>Title</label>
+        <input [(ngModel)]="newTask.title" placeholder="Enter task title" name="title" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newTask.description" placeholder="Enter task description" name="description" rows="3" required></textarea>
+      </div>
+      <div class="form-group" *ngIf="authService.isAdmin()">
+        <label>Assigned User</label>
+        <select [(ngModel)]="newTask.assignedUserId" name="assignedUserId" required>
+          <option value="">Select a user</option>
+          <option *ngFor="let user of users" [value]="user.id">{{ user.name }} ({{ user.username }})</option>
+        </select>
+      </div>
+      <div class="form-group" *ngIf="!authService.isAdmin()">
+        <label>Assigned User</label>
+        <input type="text" [value]="'Current User (You)'" disabled>
+        <input type="hidden" [(ngModel)]="newTask.assignedUserId" name="assignedUserId">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="toggleCreateForm()">Cancel</button>
+        <button type="submit" class="btn-create-submit">Create Task</button>
+      </div>
+    </form>
+    </div>
+  </div>
+
+  <div class="tasks-content">
+    <div *ngIf="totalTasks === 0 && !dataSource.data.length" class="empty-state">
+      <p>No tasks found</p>
+    </div>
+
+    <div *ngIf="dataSource.data.length > 0" class="tasks-table-container">
+      <table mat-table [dataSource]="dataSource" class="tasks-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let task">{{ task.id }}</td>
+        </ng-container>
+
+        <!-- Title Column -->
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>Title</th>
+          <td mat-cell *matCellDef="let task" class="task-title">{{ task.title }}</td>
+        </ng-container>
+
+        <!-- Description Column -->
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>Description</th>
+          <td mat-cell *matCellDef="let task" class="task-description">{{ task.description }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let task">
+            <span class="status-badge status-{{ (task.status || '').toString().toLowerCase() }}">
+              {{ task.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Assigned User Column -->
+        <ng-container matColumnDef="assignedUser">
+          <th mat-header-cell *matHeaderCellDef>Assigned User</th>
+          <td mat-cell *matCellDef="let task">{{ task.assignedUser || 'Unassigned' }}</td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let task" class="actions-cell">
+            <div class="action-buttons">
+              <button class="action-btn view-btn" 
+                      (click)="viewTaskDetails(task)"
+                      title="View Task Details"
+                      aria-label="View Task Details">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <button class="action-btn edit-btn" 
+                      (click)="openEditForm(task)"
+                      *ngIf="canEditTask(task)"
+                      title="Edit Task"
+                      aria-label="Edit Task">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button class="action-btn status-btn" 
+                      (click)="updateTaskStatus(task, 'ToDo')"
+                      title="Mark as To Do"
+                      aria-label="Mark as To Do">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </button>
+              <button class="action-btn status-btn" 
+                      (click)="updateTaskStatus(task, 'InProgress')"
+                      title="Mark as In Progress"
+                      aria-label="Mark as In Progress">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+              <button class="action-btn status-btn" 
+                      (click)="updateTaskStatus(task, 'Completed')"
+                      title="Mark as Completed"
+                      aria-label="Mark as Completed">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </button>
+              <button class="action-btn cancel-btn" 
+                      (click)="updateTaskStatus(task, 'Cancelled')"
+                      title="Cancel Task"
+                      aria-label="Cancel Task">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+              </button>
+              <button class="action-btn delete-btn" 
+                      (click)="confirmDelete(task.id)"
+                      title="Delete Task"
+                      aria-label="Delete Task">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator 
+        *ngIf="totalTasks > 0"
+        [pageSizeOptions]="[5, 10, 20, 50]" 
+        [pageSize]="pageSize"
+        [length]="totalTasks"
+        [pageIndex]="pageIndex"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>
+
+<!-- View Task Details Dialog -->
+<div class="create-overlay task-details-overlay" *ngIf="showDetailsDialog" (click)="closeDetailsDialog()">
+  <div class="task-details-card" (click)="$event.stopPropagation()">
+    <div class="form-header">
+      <div class="form-header-content">
+        <h2 class="form-title">Task Details</h2>
+        <!-- <p class="form-subtitle">View complete task information</p> -->
+      </div>
+      <div class="form-header-accent"></div>
+    </div>
+    
+    <div class="task-details-body" *ngIf="selectedTask">
+      <!-- Task Information Section -->
+      <div class="task-info-section">
+        <div class="detail-grid">
+          <div class="detail-box">
+            <label>Task ID</label>
+            <input type="text" [value]="selectedTask.id" disabled readonly>
+          </div>
+          <div class="detail-box">
+            <label>Title</label>
+            <input type="text" [value]="selectedTask.title" disabled readonly>
+          </div>
+          <div class="detail-box">
+            <label>Status</label>
+            <input type="text" [value]="selectedTask.status" disabled readonly>
+          </div>
+          <div class="detail-box">
+            <label>Assigned User</label>
+            <input type="text" [value]="selectedTask.assignedUser || 'Unassigned'" disabled readonly>
+          </div>
+          <div class="detail-box detail-box-full">
+            <label>Description</label>
+            <textarea [value]="selectedTask.description || 'No description'" disabled readonly class="detail-description" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments Section -->
+      <div class="comments-section">
+        <div class="comments-header">
+          <h3 class="comments-title">Comments</h3>
+          <button type="button" class="btn-add-comment" (click)="toggleAddCommentForm()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Comment
+          </button>
+        </div>
+
+        <!-- Add Comment Form -->
+        <div class="add-comment-form" *ngIf="showAddCommentForm">
+          <textarea 
+            [(ngModel)]="newComment" 
+            placeholder="Write your comment here..."
+            class="comment-textarea"
+            rows="4">
+          </textarea>
+          <div class="comment-form-actions">
+            <button type="button" class="btn-cancel-small" (click)="toggleAddCommentForm()">Cancel</button>
+            <button type="button" class="btn-submit-comment" (click)="addComment()">Post Comment</button>
+          </div>
+        </div>
+
+        <!-- Comments List -->
+        <div class="comments-list">
+          <div *ngIf="comments.length === 0" class="no-comments">
+            <p>No comments yet. Be the first to comment!</p>
+          </div>
+          <div class="comment-card" *ngFor="let comment of comments">
+            <div class="comment-header">
+              <div class="comment-author-info">
+                <span class="comment-author">{{ comment.userName || 'Unknown User' }}</span>
+                <span class="comment-date">{{ formatDate(comment.createdAt) }}</span>
+              </div>
+              <button 
+                *ngIf="canDeleteComment(comment)"
+                type="button" 
+                class="comment-delete-btn" 
+                (click)="confirmDeleteComment(comment.id)"
+                title="Delete Comment"
+                aria-label="Delete Comment">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="comment-content">
+              {{ comment.content }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-details-actions">
+      <button type="button" class="btn-back" (click)="closeDetailsDialog()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Back to Tasks
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Task Confirmation Dialog -->
+<app-confirmation-dialog
+  [isVisible]="showDeleteDialog"
+  message="Are you sure you want to delete this task?"
+  itemType="task"
+  (confirmed)="onDeleteConfirmed()"
+  (cancelled)="onDeleteCancelled()">
+</app-confirmation-dialog>
+
+<!-- Delete Comment Confirmation Dialog -->
+<app-confirmation-dialog
+  [isVisible]="showDeleteCommentDialog"
+  message="Are you sure you want to delete this comment?"
+  itemType="comment"
+  (confirmed)="onDeleteCommentConfirmed()"
+  (cancelled)="onDeleteCommentCancelled()">
+</app-confirmation-dialog>

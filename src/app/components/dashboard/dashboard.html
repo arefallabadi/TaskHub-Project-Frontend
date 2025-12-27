@@ -1,0 +1,87 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  
+  <div class="user-info-section">
+    <h2>User Information</h2>
+    <div class="user-card">
+      <div class="user-header">
+        <div class="avatar">{{ ((currentUser?.name || '').charAt(0) || 'U').toUpperCase() }}</div>
+        <div>
+          <h3>{{ currentUser?.name || '-' }}</h3>
+          <span>@{{ currentUser?.username || '-' }}</span>
+        </div>
+      </div>
+      <div class="user-info">
+        <div class="info-row">
+          <label>User ID</label>
+          <span>{{ currentUser?.id || '-' }}</span>
+        </div>
+        <div class="info-row">
+          <label>Username</label>
+          <span>{{ currentUser?.username || '-' }}</span>
+        </div>
+        <div class="info-row">
+          <label>Name</label>
+          <span>{{ currentUser?.name || '-' }}</span>
+        </div>
+        <div class="info-row">
+          <label>Role</label>
+          <span class="role role-{{ currentUser?.role?.toLowerCase() || 'user' }}">{{ currentUser?.role || '-' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="tasks-section">
+    <h2>Tasks Statistics</h2>
+    <div class="dashboard-grid">
+      <div class="task-card task-card-primary">
+        <div class="task-icon">📋</div>
+        <div class="task-content">
+          <h2>{{ dashboard.totalTasks || 0 }}</h2>
+          <p>Total Tasks</p>
+        </div>
+      </div>
+
+      <div class="task-card task-card-warning">
+        <div class="task-icon">📝</div>
+        <div class="task-content">
+          <h2>{{ dashboard.toDo || 0 }}</h2>
+          <p>To Do</p>
+        </div>
+      </div>
+
+      <div class="task-card task-card-info">
+        <div class="task-icon">⚙️</div>
+        <div class="task-content">
+          <h2>{{ dashboard.inProgress || 0 }}</h2>
+          <p>In Progress</p>
+        </div>
+      </div>
+
+      <div class="task-card task-card-success">
+        <div class="task-icon">✅</div>
+        <div class="task-content">
+          <h2>{{ dashboard.completed || 0 }}</h2>
+          <p>Completed</p>
+        </div>
+      </div>
+
+      <div class="task-card task-card-danger">
+        <div class="task-icon">❌</div>
+        <div class="task-content">
+          <h2>{{ dashboard.cancelled || 0 }}</h2>
+          <p>Cancelled</p>
+        </div>
+      </div>
+
+      <div class="task-card task-card-users" *ngIf="authService.isAdmin()">
+        <div class="task-icon">👥</div>
+        <div class="task-content">
+          <h2>{{ dashboard.totalUsers || 0 }}</h2>
+          <p>Total Users</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

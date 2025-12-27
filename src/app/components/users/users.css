@@ -1,0 +1,410 @@
+@import '../../styles/shared.css';
+
+.users-page {
+  padding: var(--spacing-lg);
+}
+
+.page-header2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;    
+  margin-top: 20px !important;
+
+}
+
+/* Create Overlay */
+.create-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Create User Card - Reuses form header styles */
+.create-user-card {
+  background-color: white;
+  padding: 20px !important;
+  /* background: var(--white); */
+  border-radius: 12px;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Form Header Section - Reusable (shared with tasks) */
+.form-header {
+  position: relative;
+  background: var(--white);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.form-header-content {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+.form-title {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--secondary-color);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.form-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.form-header-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--success-color) 100%);
+  z-index: 2;
+}
+
+/* Form Content */
+.create-user-card form {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: var(--white);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 5px;
+}
+
+.form-group label {
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--secondary-color);
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: var(--white);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  max-width: 95%;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-group input:disabled:hover {
+  border-color: var(--border-color);
+}
+
+.form-group input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2346485c' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(2, 187, 212, 0.1);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: var(--primary-color);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: space-between;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 2px solid var(--border-color);
+}
+
+.btn-cancel {
+  padding: 14px 28px;
+  min-height: 48px;
+  border: solid 2px grey;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--secondary-color);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.3px;
+}
+
+.btn-cancel:hover {
+  background-color:  #0199b0;
+  color: white;
+  border-color: gray;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(70, 72, 92, 0.2);
+}
+
+.btn-cancel:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(70, 72, 92, 0.15);
+}
+
+.users-content {
+  margin-top: 20px;
+}
+
+.users-table-container {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.users-table {
+  width: 100%;
+}
+
+.users-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.users-table td,
+.users-table th {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.users-table td {
+  color: #2c2c2c;
+}
+
+.users-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.user-username {
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
+/* Material Paginator Styles */
+mat-paginator {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Create Button - Green with Black Text */
+.users-page .btn-create,
+.users-page .btn-create-submit {
+  padding: 14px 28px;
+  min-height: 48px;
+  border: solid 2px grey;
+  border-radius: 8px;
+  background-color: var(--success-color);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 4px rgba(174, 224, 34, 0.2);
+}
+
+.users-page .btn-create:hover:not(:disabled),
+.users-page .btn-create-submit:hover:not(:disabled) {
+  background-color:  #9bc91f;
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(174, 224, 34, 0.4);
+  transform: translateY(-1px);
+}
+
+.users-page .btn-create:active:not(:disabled),
+.users-page .btn-create-submit:active:not(:disabled) {
+  background-color: var(--success-dark);
+  color: var(--text-primary);
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(174, 224, 34, 0.3);
+}
+
+.users-page .btn-create:disabled,
+.users-page .btn-create-submit:disabled {
+  background-color: var(--neutral-color);
+  color: var(--text-primary);
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Actions column styles */
+.actions-cell {
+  width: 120px;
+  min-width: 120px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.action-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  color: #3f51b5;
+  background-color: rgba(63, 81, 181, 0.1);
+}
+
+.edit-btn:hover {
+  background-color: rgba(63, 81, 181, 0.2);
+  color: #3f51b5;
+}
+
+.delete-btn {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+}
+
+@media (max-width: 768px) {
+  .users-page {
+    padding: var(--spacing-md);
+  }
+
+  .create-overlay {
+    padding: var(--spacing-md);
+  }
+
+  .create-user-card {
+    max-width: 100%;
+  }
+
+  .form-header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .form-title {
+    font-size: 24px;
+  }
+
+  .form-subtitle {
+    font-size: 13px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .create-user-card form {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}

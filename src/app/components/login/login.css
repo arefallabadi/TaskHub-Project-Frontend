@@ -1,0 +1,197 @@
+@import '../../styles/shared.css';
+
+/* Host styles for login component */
+:host {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.login-container {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: auto;
+  flex-shrink: 0;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+  justify-items: center;
+}
+
+.login-header app-logo {
+  display: block;
+  margin: 0 auto 24px auto;
+}
+
+.login-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.login-form {
+  margin-top: var(--spacing-xl);
+}
+
+.login-form .form-group {
+  margin-bottom: 24px;
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+.password-toggle:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eye-icon {
+  width: 20px;
+  height: 20px;
+  user-select: none;
+  display: inline-block;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.eye-icon.eye-closed {
+  color: var(--text-primary);
+}
+
+.password-toggle:hover:not(:disabled) .eye-icon {
+  color: var(--text-primary);
+  }
+
+.login-button {
+  width: 35%;
+  padding: 16px;
+  min-height: 52px;
+  background-color: #5683f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+    cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(86, 131, 246, 0.3);
+  letter-spacing: 0.5px;
+  justify-self: center;
+  justify-content: center;
+  display: flex;
+}
+
+.login-button:hover:not(:disabled) {
+  background-color: #4a73e5;
+  box-shadow: 0 6px 16px rgba(86, 131, 246, 0.4);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.login-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(86, 131, 246, 0.3);
+  background-color: #3d63d4;
+  color: #ffffff;
+}
+
+.login-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    padding: var(--spacing-md);
+    min-height: 100vh;
+    height: auto;
+    align-items: flex-start;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .login-card {
+    padding: 36px 28px;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .login-header {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+
+  .login-header {
+    margin-bottom: 24px;
+  }
+}

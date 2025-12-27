@@ -59,7 +59,8 @@
               "buildTarget": "TaskHub-UI:build:production"
             },
             "development": {
-              "buildTarget": "TaskHub-UI:build:development"
+              "buildTarget": "TaskHub-UI:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
