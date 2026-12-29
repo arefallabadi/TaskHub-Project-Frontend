@@ -1,59 +1,50 @@
-# TaskHubUI
+# TaskHub - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+The Angular web app for **TaskHub**, a full-stack system for creating, assigning and tracking team tasks.
 
-## Development server
+The API lives in [TaskHub-Project-Backend](https://github.com/arefallabadi/TaskHub-Project-Backend), built with ASP.NET Core.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
+- Login with JWT, and pages protected by a route guard
+- Dashboard with task statistics
+- Create, assign and edit tasks, with paginated lists
+- Comments on tasks
+- User management for admins
+- Confirmation dialogs and toast messages
+
+## Tech stack
+
+Angular 21, Angular Material, TypeScript, RxJS, Vitest
+
+## Project structure
+
+```
+src/app
+├── components      Pages and shared UI: login, dashboard, tasks, comments, users
+├── services        API calls
+├── guards          Route protection
+├── interceptors    Adds the JWT to each request
+└── models          TypeScript types
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+You need Node.js and a running [backend](https://github.com/arefallabadi/TaskHub-Project-Backend).
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open `http://localhost:4200`.
 
-```bash
-ng generate --help
-```
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the development server |
+| `npm run build` | Builds the app for production |
+| `npm test` | Runs the unit tests |
 
-## Building
+## Author
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Aref Allabadi** - [Portfolio](https://arefallabadi.github.io/Portfolio/) - [LinkedIn](https://www.linkedin.com/in/arefallabadi/)
